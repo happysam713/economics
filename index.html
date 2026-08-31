@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Economics of Dating Me — Relationship Fund I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060a;
+    --bg-warm:#0a0705;
+    --panel:#0b0d13;
+    --panel-2:#10131b;
+    --border:rgba(255,255,255,0.09);
+    --border-strong:rgba(255,255,255,0.18);
+    --gold:#c9a86a;
+    --gold-bright:#e8cd94;
+    --green:#6cae8e;
+    --red:#c1584c;
+    --text:#efe9dd;
+    --text-dim:#98979a;
+    --text-dimmer:#66666b;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--gold); color:#1a1409;}
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  /* ===== TICKER ===== */
+  .ticker-band{
+    position:sticky; top:0; z-index:40;
+    background:#000;
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+    white-space:nowrap;
+    height:34px;
+    display:flex;
+    align-items:center;
+  }
+  .ticker-track{
+    display:inline-flex;
+    animation:ticker 38s linear infinite;
+  }
+  .ticker-track span{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--text-dim);
+    padding:0 26px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border-right:1px solid var(--border);
+  }
+  .ticker-track span b{color:var(--green); font-weight:500;}
+  .ticker-track span b.down{color:var(--red);}
+  @keyframes ticker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+  }
+
+  /* ===== PROGRESS RAIL ===== */
+  .rail{
+    position:fixed;
+    right:26px; top:50%;
+    transform:translateY(-50%);
+    z-index:50;
+    display:flex; flex-direction:column; align-items:center;
+    gap:10px;
+  }
+  .rail .count{
+    font-family:var(--mono);
+    font-size:10px; color:var(--text-dimmer);
+    letter-spacing:.05em;
+  }
+  .rail .dot{
+    width:5px; height:5px; border-radius:50%;
+    background:var(--border-strong);
+    transition:background .3s, transform .3s;
+    display:block;
+  }
+  .rail .dot.active{background:var(--gold); transform:scale(1.8);}
+  @media (max-width:900px){ .rail{display:none;} }
+
+  section{position:relative;}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:92vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:80px 0 60px;
+    position:relative;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(ellipse 900px 500px at 85% 15%, rgba(201,168,106,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 90%, rgba(108,174,142,0.06), transparent 60%);
+  }
+  .stamp-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:12px;
+    font-family:var(--mono);
+    font-size:11px; letter-spacing:.08em;
+    color:var(--text-dim);
+    padding-bottom:56px;
+    text-transform:uppercase;
+  }
+  .stamp-row .flag{color:var(--red); border:1px solid rgba(193,88,76,.4); padding:3px 9px; border-radius:2px;}
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.4fr 0.9fr;
+    gap:60px;
+    align-items:end;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(42px, 6.4vw, 84px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{font-style:italic; font-weight:400; color:var(--gold-bright);}
+  .hero .sub{
+    margin-top:26px;
+    font-size:18px;
+    color:var(--text-dim);
+    max-width:46ch;
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+  }
+  .hero-side{
+    border-left:1px solid var(--border);
+    padding-left:28px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-dim);
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .hero-side .row{display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px;}
+  .hero-side .row b{color:var(--text); font-weight:500; text-align:right;}
+
+  .hero-foot{
+    margin-top:70px;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap:wrap; gap:20px;
+    padding-top:24px;
+    border-top:1px solid var(--border);
+  }
+  .hero-foot .disc{font-size:12px; color:var(--text-dimmer); max-width:38ch;}
+  .scroll-cue{font-family:var(--mono); font-size:11px; color:var(--text-dim); display:flex; align-items:center; gap:8px;}
+  .scroll-cue .line{width:34px; height:1px; background:var(--gold); display:inline-block;}
+
+  /* ===== SECTION SCAFFOLD ===== */
+  .report-section{
+    padding:120px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .sec-head{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:40px;
+    margin-bottom:64px;
+    align-items:start;
+  }
+  .sec-head .idx{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--gold);
+    padding-top:8px;
+  }
+  .sec-head h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(30px, 4vw, 46px);
+    letter-spacing:-0.01em;
+    max-width:16ch;
+  }
+
+  .kicker{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-dimmer);
+    display:block;
+    margin-bottom:10px;
+  }
+
+  blockquote{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(19px,2.2vw,26px);
+    line-height:1.5;
+    color:var(--text);
+    border-left:2px solid var(--gold);
+    padding-left:28px;
+    max-width:62ch;
+  }
+
+  /* KPI cards */
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    margin-top:48px;
+  }
+  .kpi{
+    background:var(--panel);
+    padding:30px 24px;
+  }
+  .kpi .label{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer);}
+  .kpi .val{font-family:var(--serif); font-size:19px; margin-top:14px; line-height:1.35;}
+  .kpi.risk .val{color:var(--red);}
+  .kpi.return .val{color:var(--green);}
+
+  .status-bar{
+    margin-top:1px;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-top:none;
+    padding:26px 30px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+  .status-bar .tag{font-family:var(--mono); font-size:12px; color:var(--text-dim); letter-spacing:.05em;}
+  .status-bar .status{font-family:var(--serif); font-size:22px; color:var(--green);}
+  .foot-note{margin-top:18px; font-size:12px; color:var(--text-dimmer); font-style:italic;}
+
+  /* business model flow */
+  .flow{
+    display:grid;
+    grid-template-columns:1fr 220px 1fr;
+    gap:0;
+    align-items:center;
+    margin-top:10px;
+  }
+  .flow-col{padding:28px; border:1px solid var(--border);}
+  .flow-col.in{border-right:none;}
+  .flow-col.out{border-left:none;}
+  .flow-col .h{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer); margin-bottom:16px;}
+  .flow-col ul{list-style:none; display:flex; flex-direction:column; gap:11px;}
+  .flow-col li{font-size:14.5px; color:var(--text-dim); padding-left:14px; position:relative;}
+  .flow-col li::before{content:'—'; position:absolute; left:0; color:var(--border-strong);}
+  .flow-mid{
+    background:var(--panel-2);
+    border:1px solid var(--gold);
+    text-align:center;
+    padding:34px 18px;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:18px;
+    color:var(--gold-bright);
+  }
+  @media(max-width:760px){
+    .flow{grid-template-columns:1fr;}
+    .flow-col.in, .flow-col.out{border:1px solid var(--border);}
+  }
+  .qa-row{margin-top:44px; display:flex; gap:36px; flex-wrap:wrap; align-items:baseline;}
+  .qa-row .q{font-family:var(--serif); font-size:20px; font-style:italic; color:var(--text-dim);}
+  .qa-row .a{font-family:var(--serif); font-size:26px; color:var(--gold-bright);}
+  .margin-row{margin-top:24px; display:flex; gap:40px; flex-wrap:wrap;}
+  .margin-row div{font-family:var(--mono); font-size:12px; color:var(--text-dimmer);}
+  .margin-row div b{color:var(--text-dim);}
+
+  /* allocation pie */
+  .alloc-grid{display:grid; grid-template-columns:280px 1fr; gap:64px; align-items:center;}
+  .pie{
+    width:240px; height:240px; border-radius:50%;
+    background:conic-gradient(
+      var(--gold) 0 35%,
+      #8a6f3f 35% 55%,
+      var(--green) 55% 70%,
+      #4d7c69 70% 80%,
+      var(--red) 80% 90%,
+      #4b4b52 90% 100%
+    );
+    position:relative;
+    box-shadow:0 0 0 1px var(--border), 0 40px 80px -30px rgba(0,0,0,.7);
+  }
+  .pie::after{
+    content:'';
+    position:absolute; inset:32px;
+    background:var(--bg);
+    border-radius:50%;
+    display:flex;
+  }
+  .legend{list-style:none; display:flex; flex-direction:column; gap:16px;}
+  .legend li{display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:14.5px; color:var(--text-dim); border-bottom:1px solid var(--border); padding-bottom:14px;}
+  .legend li .name{display:flex; align-items:center; gap:12px;}
+  .legend li .sw{width:9px; height:9px; border-radius:2px; flex:none;}
+  .legend li b{font-family:var(--mono); color:var(--text); font-weight:500;}
+  @media(max-width:760px){ .alloc-grid{grid-template-columns:1fr; justify-items:center;} }
+
+  /* funnel */
+  .funnel{display:flex; flex-direction:column; gap:0; margin-top:12px; max-width:640px;}
+  .funnel-step{
+    border:1px solid var(--border);
+    border-top:none;
+    padding:22px 26px;
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+  }
+  .funnel-step:first-child{border-top:1px solid var(--border);}
+  .funnel-step .name{font-family:var(--serif); font-size:18px;}
+  .funnel-step .cost{font-family:var(--mono); font-size:12px; color:var(--text-dimmer); text-align:right;}
+  .funnel-step.final .cost{color:var(--red); font-size:15px; letter-spacing:.05em;}
+  .trend{margin-top:34px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim);}
+  .trend b{color:var(--gold);}
+
+  /* opex two-col */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); margin-top:14px;}
+  .two-col .col{background:var(--panel); padding:32px;}
+  .two-col .col h4{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer); margin-bottom:20px;}
+  .two-col .col.hot h4{color:var(--red);}
+  .two-col ul{list-style:none; display:flex; flex-direction:column; gap:14px;}
+  .two-col li{font-size:15px; color:var(--text-dim); padding-left:16px; position:relative;}
+  .two-col li::before{content:'·'; position:absolute; left:0; color:var(--border-strong);}
+  .two-col .col.hot li{font-family:var(--serif); font-style:italic; color:#e0a79e; font-size:16px;}
+  .two-col .col.hot li::before{content:'"'; color:var(--red);}
+
+  /* bar chart */
+  .bars{display:flex; align-items:flex-end; gap:28px; height:260px; margin-top:56px; padding:0 4px; border-bottom:1px solid var(--border);}
+  .bar-item{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:10px;}
+  .bar-item .stem{width:100%; max-width:64px; background:var(--panel-2); border:1px solid var(--border-strong); border-bottom:none; position:relative;}
+  .bar-item .stem b{position:absolute; top:-26px; left:0; right:0; text-align:center; font-family:var(--mono); font-size:13px; color:var(--text);}
+  .bar-item .stem.pos{background:linear-gradient(180deg, rgba(108,174,142,.35), rgba(108,174,142,.12)); border-color:var(--green);}
+  .bar-item .stem.neg{background:linear-gradient(180deg, rgba(193,88,76,.4), rgba(193,88,76,.14)); border-color:var(--red);}
+  .bar-item .lbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.03em; color:var(--text-dimmer); text-align:center; text-transform:uppercase;}
+
+  /* dividend / demand rows */
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); margin-top:14px;}
+  .compare .side{background:var(--panel); padding:34px;}
+  .compare h4{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer); margin-bottom:20px;}
+  .compare ul{list-style:none; display:flex; flex-direction:column; gap:13px;}
+  .compare li{font-size:15px; color:var(--text-dim); padding-left:16px; position:relative;}
+  .compare li::before{content:'—'; position:absolute; left:0; color:var(--border-strong);}
+  .warn{margin-top:1px; background:#180f0d; border:1px solid rgba(193,88,76,.4); padding:26px 30px; font-family:var(--serif); font-size:20px; color:#e0a79e; text-align:center;}
+
+  /* risk matrix */
+  .risk-list{display:flex; flex-direction:column; margin-top:10px; border:1px solid var(--border);}
+  .risk-row{display:grid; grid-template-columns:170px 1fr; gap:26px; padding:20px 26px; border-top:1px solid var(--border); align-items:baseline;}
+  .risk-row:first-child{border-top:none;}
+  .risk-row .lvl{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;}
+  .risk-row p{font-family:var(--serif); font-size:16.5px; color:var(--text-dim); font-style:italic;}
+  .risk-row.l1{border-left:3px solid #4d7c69;} .risk-row.l1 .lvl{color:#7fbf9f;}
+  .risk-row.l2{border-left:3px solid var(--gold);} .risk-row.l2 .lvl{color:var(--gold);}
+  .risk-row.l3{border-left:3px solid #c98a4c;} .risk-row.l3 .lvl{color:#c98a4c;}
+  .risk-row.l4{border-left:3px solid var(--red);} .risk-row.l4 .lvl{color:var(--red);}
+  .risk-row.l5{border-left:3px solid #ff6a5c; background:#160a09;} .risk-row.l5 .lvl{color:#ff6a5c;}
+  .risk-row.l5 p{color:#f0d6d2; font-size:18px;}
+  .mitigation{margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;}
+  .mitigation span{font-family:var(--mono); font-size:12px; color:var(--text-dim); border:1px solid var(--border); padding:8px 14px; border-radius:2px;}
+
+  /* valuation */
+  .val-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:14px;}
+  .val-grid .cell{background:var(--panel); padding:30px 22px;}
+  .val-grid .cell .label{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer);}
+  .val-grid .cell .num{font-family:var(--serif); font-size:19px; margin-top:14px;}
+  .val-final{margin-top:56px; text-align:center; padding:50px 20px; border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .val-final .lead{font-family:var(--serif); font-style:italic; font-size:17px; color:var(--text-dim); max-width:64ch; margin:0 auto 24px;}
+  .val-final .price{font-family:var(--serif); font-size:clamp(48px,9vw,110px); color:var(--gold-bright); letter-spacing:-.01em;}
+  .val-final .exit{margin-top:18px; font-family:var(--mono); font-size:12px; color:var(--text-dimmer);}
+
+  /* dramatic conclusion */
+  .drama{
+    min-height:80vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    gap:26px;
+    background:radial-gradient(ellipse 800px 500px at 50% 40%, rgba(193,88,76,0.08), transparent 65%);
+  }
+  .drama .l1{font-family:var(--mono); font-size:13px; letter-spacing:.1em; color:var(--text-dimmer); text-transform:uppercase;}
+  .drama .l2{font-family:var(--serif); font-size:clamp(30px,5vw,52px); color:var(--text);}
+  .drama .l3{font-family:var(--serif); font-style:italic; font-size:20px; color:var(--text-dimmer);}
+  .drama .l4{font-family:var(--serif); font-size:clamp(34px,6vw,64px); color:var(--red); line-height:1.15; max-width:16ch;}
+  .drama .tiny{font-family:var(--mono); font-size:12px; color:var(--text-dimmer); max-width:44ch; margin-top:18px;}
+  .drama .tiny.good{color:var(--green);}
+
+  /* finale */
+  .finale{
+    padding:140px 0 100px;
+    background:
+      radial-gradient(ellipse 1000px 600px at 50% 0%, rgba(232,205,148,0.10), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
+    text-align:center;
+  }
+  .finale .kicker{text-align:center;}
+  .finale .lead{font-family:var(--serif); font-style:italic; font-size:19px; color:var(--text-dim); max-width:52ch; margin:0 auto 20px;}
+  .finale h2{font-family:var(--serif); font-size:clamp(26px,4vw,36px); color:var(--text); max-width:26ch; margin:0 auto;}
+  .decision{
+    margin:64px auto 0; max-width:760px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--border); border:1px solid var(--border);
+  }
+  .decision .cell{background:var(--panel); padding:26px 16px;}
+  .decision .cell .label{font-family:var(--mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer);}
+  .decision .cell .val{font-family:var(--serif); font-size:16px; margin-top:10px; color:var(--gold-bright);}
+  .qa-final{margin:70px auto 0; max-width:60ch;}
+  .qa-final .q{font-family:var(--serif); font-style:italic; font-size:19px; color:var(--text-dim);}
+  .qa-final .a{margin-top:14px; font-family:var(--serif); font-size:23px; color:var(--text);}
+  .qa-final .ps{margin-top:16px; font-family:var(--mono); font-size:12.5px; color:var(--text-dimmer);}
+  .big-finale{margin-top:100px;}
+  .big-finale .thanks{font-family:var(--serif); font-style:italic; font-size:20px; color:var(--text-dim);}
+  .big-finale h1{
+    font-family:var(--serif); font-weight:500;
+    font-size:clamp(40px,8vw,96px);
+    margin-top:18px;
+    background:linear-gradient(120deg, var(--gold-bright), var(--gold) 55%, #a9865a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .big-finale .outlook{margin-top:26px; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dimmer);}
+
+  footer{
+    padding:36px 0 60px; text-align:center;
+    font-family:var(--mono); font-size:11px; color:var(--text-dimmer);
+  }
+
+  @media (max-width:760px){
+    .wrap{padding:0 22px;}
+    .sec-head{grid-template-columns:1fr; gap:14px;}
+    .kpi-grid, .val-grid{grid-template-columns:1fr 1fr;}
+    .two-col, .compare{grid-template-columns:1fr;}
+    .bars{gap:14px;}
+    .decision{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker-band">
+  <div class="ticker-track" id="tickerTrack">
+    <!-- duplicated via JS for seamless loop -->
+  </div>
+</div>
+
+<nav class="rail" id="rail"></nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="stamp-row">
+      <span>Relationship Fund I · Case No. RF‑001</span>
+      <span class="flag">Confidential — Investor Access Only</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>After fifteen months of being with me, do you know the <em>cost</em>?</h1>
+        <p class="sub">A cost-benefit analysis of love, capital allocation, and questionable financial decisions.</p>
+      </div>
+      <div class="hero-side">
+        <div class="row"><span>Presented by</span><b>Samson</b></div>
+        <div class="row"><span>Prepared for</span><b>Nkem, Lead Investor</b></div>
+        <div class="row"><span>Investment period</span><b>2025 — Present</b></div>
+        <div class="row"><span>Fund status</span><b style="color:var(--green)">Profitable</b></div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <p class="disc">For discussion purposes only. This is not financial advice. It is, however, extremely serious.</p>
+      <span class="scroll-cue"><span class="line"></span> Scroll to review the full report</span>
+    </div>
+  </section>
+
+  <!-- 01 EXECUTIVE SUMMARY -->
+  <section class="report-section wrap" data-title="Executive summary">
+    <div class="sec-head">
+      <span class="idx">01</span>
+      <h2>Executive summary</h2>
+    </div>
+    <blockquote>The Samson Relationship Fund represents a long-term emotional investment characterized by significant recurring expenditure, unpredictable operating conditions, and unusually high non-financial returns.</blockquote>
+    <div class="kpi-grid">
+      <div class="kpi"><span class="label">Initial investment</span><div class="val">Time + money + emotional capital</div></div>
+      <div class="kpi"><span class="label">Operating cost</span><div class="val">Food + transport + dates + gifts</div></div>
+      <div class="kpi return"><span class="label">Return</span><div class="val">Love + affection + companionship</div></div>
+      <div class="kpi risk"><span class="label">Risk</span><div class="val">Arguments + mood volatility</div></div>
+    </div>
+    <div class="status-bar">
+      <span class="tag">Fund status</span>
+      <span class="status">Profitable</span>
+    </div>
+    <p class="foot-note">Financial profitability not measured in naira.</p>
+  </section>
+
+  <!-- 02 BUSINESS MODEL -->
+  <section class="report-section wrap" data-title="Business model">
+    <div class="sec-head">
+      <span class="idx">02</span>
+      <h2>How this company makes money</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-col in">
+        <div class="h">Capital inflows</div>
+        <ul>
+          <li>Love</li>
+          <li>Communication</li>
+          <li>Time</li>
+          <li>Money</li>
+          <li>Emotional support</li>
+        </ul>
+      </div>
+      <div class="flow-mid">The Relationship</div>
+      <div class="flow-col out">
+        <div class="h">Returns</div>
+        <ul>
+          <li>Hugs</li>
+          <li>Laughter</li>
+          <li>Affection</li>
+          <li>Shared experiences</li>
+          <li>Occasional peace</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qa-row">
+      <span class="q">Is this a sustainable business model?</span>
+      <span class="a">Surprisingly, yes.</span>
+    </div>
+    <div class="margin-row">
+      <div><b>Gross margin</b> — Emotionally positive</div>
+      <div><b>Net margin</b> — Under investigation</div>
+    </div>
+  </section>
+
+  <!-- 03 ALLOCATION -->
+  <section class="report-section wrap" data-title="Capital allocation">
+    <div class="sec-head">
+      <span class="idx">03</span>
+      <h2>Where does the money go</h2>
+    </div>
+    <div class="alloc-grid">
+      <div class="pie" role="img" aria-label="Pie chart of relationship expenditure allocation"></div>
+      <ul class="legend">
+        <li><span class="name"><span class="sw" style="background:var(--gold)"></span>Food &amp; dates</span><b>35%</b></li>
+        <li><span class="name"><span class="sw" style="background:#8a6f3f"></span>Transport</span><b>20%</b></li>
+        <li><span class="name"><span class="sw" style="background:var(--green)"></span>Gifts</span><b>15%</b></li>
+        <li><span class="name"><span class="sw" style="background:#4d7c69"></span>Entertainment</span><b>10%</b></li>
+        <li><span class="name"><span class="sw" style="background:var(--red)"></span>"Emergency I need this" fund</span><b>10%</b></li>
+        <li><span class="name"><span class="sw" style="background:#4b4b52"></span>Miscellaneous</span><b>10%</b></li>
+      </ul>
+    </div>
+    <p class="foot-note" style="margin-top:36px; font-style:normal;"><span class="kicker" style="display:inline; margin:0;">Key finding —</span> the "miscellaneous" category remains unusually difficult to audit.</p>
+    <p class="foot-note">Auditor's note: receipts may be unavailable.</p>
+  </section>
+
+  <!-- 04 CAC -->
+  <section class="report-section wrap" data-title="Customer acquisition cost">
+    <div class="sec-head">
+      <span class="idx">04</span>
+      <h2>Customer acquisition cost</h2>
+    </div>
+    <div class="funnel">
+      <div class="funnel-step"><span class="name">Getting her attention</span><span class="cost">Cost: Time</span></div>
+      <div class="funnel-step"><span class="name">Winning her over</span><span class="cost">Cost: Effort + charm</span></div>
+      <div class="funnel-step"><span class="name">Official relationship</span><span class="cost">Cost: Increased spending</span></div>
+      <div class="funnel-step final"><span class="name">Long-term retention</span><span class="cost">Cost: Everything</span></div>
+    </div>
+    <p class="trend">CAC trend: <b>low initially</b> → increasing over time.</p>
+    <blockquote style="margin-top:30px;">Customer acquisition was expensive. Customer retention is significantly more expensive.</blockquote>
+  </section>
+
+  <!-- 05 OPEX -->
+  <section class="report-section wrap" data-title="Operating expenses">
+    <div class="sec-head">
+      <span class="idx">05</span>
+      <h2>Monthly operating expenses</h2>
+    </div>
+    <div class="two-col">
+      <div class="col">
+        <h4>Expected expenses</h4>
+        <ul><li>Dates</li><li>Food</li><li>Transport</li><li>Gifts</li></ul>
+      </div>
+      <div class="col hot">
+        <h4>Unexpected expenses</h4>
+        <ul>
+          <li>Babe, can you get me this?</li>
+          <li>I saw something I like.</li>
+          <li>It's not expensive.</li>
+          <li>It's just a small thing.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note" style="text-align:center; margin-top:30px; font-style:normal; font-family:var(--mono); letter-spacing:.05em; text-transform:uppercase; font-size:12px;">The forecasting model is struggling.</p>
+  </section>
+
+  <!-- 06 ROI -->
+  <section class="report-section wrap" data-title="Return on investment">
+    <div class="sec-head">
+      <span class="idx">06</span>
+      <h2>Return on investment</h2>
+    </div>
+    <p style="color:var(--text-dim); max-width:56ch; font-size:15px;">Measured against investment of money, time, effort and patience — returned as love, hugs, affection, laughter, companionship and peace.</p>
+    <div class="bars">
+      <div class="bar-item"><div class="stem" style="height:4%;"><b>0%</b></div><span class="lbl">Financial</span></div>
+      <div class="bar-item"><div class="stem pos" style="height:61%;"><b>147%</b></div><span class="lbl">Emotional</span></div>
+      <div class="bar-item"><div class="stem pos" style="height:76%;"><b>183%</b></div><span class="lbl">Happiness</span></div>
+      <div class="bar-item"><div class="stem pos" style="height:26%;"><b>62%</b></div><span class="lbl">Peace</span></div>
+      <div class="bar-item"><div class="stem neg" style="height:100%;"><b>241%</b></div><span class="lbl">Argument exposure</span></div>
+    </div>
+    <p class="foot-note" style="margin-top:20px;">Illustrative / fictional relationship metrics.</p>
+    <div class="status-bar" style="margin-top:24px;">
+      <span class="tag">Conclusion</span>
+      <span class="status">Emotional ROI remains strongly positive</span>
+    </div>
+    <p class="foot-note">Past performance does not guarantee future peace.</p>
+  </section>
+
+  <!-- 07 DIVIDEND -->
+  <section class="report-section wrap" data-title="The dividend problem">
+    <div class="sec-head">
+      <span class="idx">07</span>
+      <h2>The dividend problem</h2>
+    </div>
+    <p style="color:var(--text-dim); max-width:56ch; font-size:15px; margin-bottom:14px;">Investors expect returns on their investment. The investor currently receives:</p>
+    <div class="compare">
+      <div class="side">
+        <h4>Currently distributed</h4>
+        <ul><li>Love</li><li>Hugs</li><li>Affection</li><li>Entertainment</li><li>Attention</li><li>Emotional support</li></ul>
+      </div>
+      <div class="side">
+        <h4>Current dividend demand</h4>
+        <ul><li>More dates</li><li>More attention</li><li>More gifts</li><li>More food</li><li>More reassurance</li><li>More quality time</li></ul>
+      </div>
+    </div>
+    <div class="warn">Dividend expectations are outpacing company revenue.</div>
+  </section>
+
+  <!-- 08 SHAREHOLDER DEMANDS -->
+  <section class="report-section wrap" data-title="Shareholder demands">
+    <div class="sec-head">
+      <span class="idx">08</span>
+      <h2>Investor expectations vs. company capacity</h2>
+    </div>
+    <div class="compare">
+      <div class="side">
+        <h4>Investor expects</h4>
+        <ul><li>Unlimited attention</li><li>Shared food</li><li>Gifts</li><li>Transport</li><li>Fast replies</li><li>Hugs on demand</li><li>Frequent dates</li></ul>
+      </div>
+      <div class="side">
+        <h4>Company currently has</h4>
+        <ul><li>Limited budget</li><li>Limited time</li><li>Limited brain capacity</li><li>A personal food allocation</li><li>A need for sleep</li></ul>
+      </div>
+    </div>
+    <div class="status-bar" style="margin-top:1px;">
+      <span class="tag">Finding</span>
+      <span class="status" style="color:var(--red); font-size:18px;">Demand growth is exceeding operational capacity</span>
+    </div>
+  </section>
+
+  <!-- 09 RISK -->
+  <section class="report-section wrap" data-title="Risk assessment">
+    <div class="sec-head">
+      <span class="idx">09</span>
+      <h2>Relationship risk matrix</h2>
+    </div>
+    <div class="risk-list">
+      <div class="risk-row l1"><span class="lvl">Low risk</span><p>Not replying for three minutes.</p></div>
+      <div class="risk-row l2"><span class="lvl">Medium risk</span><p>Forgetting something she mentioned two weeks ago.</p></div>
+      <div class="risk-row l3"><span class="lvl">High risk</span><p>Forgetting an important date.</p></div>
+      <div class="risk-row l4"><span class="lvl">Extreme risk</span><p>Eating the food she specifically said was hers.</p></div>
+      <div class="risk-row l5"><span class="lvl">Catastrophic</span><p>"I don't know what you're angry about."</p></div>
+    </div>
+    <div class="mitigation">
+      <span>Apologize early</span>
+      <span>Bring food</span>
+      <span>Hug</span>
+      <span>Do not ask unnecessary questions</span>
+    </div>
+  </section>
+
+  <!-- 10 VALUATION -->
+  <section class="report-section wrap" data-title="Valuation">
+    <div class="sec-head">
+      <span class="idx">10</span>
+      <h2>What this is actually worth</h2>
+    </div>
+    <div class="val-grid">
+      <div class="cell"><span class="label">Financial value</span><div class="num">Difficult to quantify</div></div>
+      <div class="cell"><span class="label">Emotional value</span><div class="num" style="color:var(--green)">Extremely high</div></div>
+      <div class="cell"><span class="label">Long-term value</span><div class="num">Potentially unlimited</div></div>
+      <div class="cell"><span class="label">Replacement cost</span><div class="num" style="color:var(--red)">Prohibitively expensive</div></div>
+    </div>
+    <div class="val-final">
+      <p class="lead">After accounting for emotional goodwill, accumulated memories, shared experiences, and proprietary inside jokes —</p>
+      <div class="price">Priceless.</div>
+      <p class="exit">Exit strategy: not currently being considered.</p>
+    </div>
+  </section>
+
+  <!-- 11 DRAMATIC CONCLUSION -->
+  <section class="drama" data-title="Conclusion">
+    <span class="l1">After extensive financial analysis</span>
+    <span class="l2">The investment is profitable.</span>
+    <span class="l3">But —</span>
+    <span class="l4">the investor is demanding excessive dividends.</span>
+    <p class="tiny">Management would like to formally request a modest reduction in shareholder expectations.</p>
+    <p class="tiny good">Management also acknowledges that the investor is, by every measure, extremely valuable.</p>
+  </section>
+
+  <!-- 12 FINALE -->
+  <section class="finale wrap" data-title="Investor update">
+    <span class="kicker">Final investor update</span>
+    <p class="lead">After reviewing the numbers, the risks, the expenses, and the completely unreasonable dividend expectations —</p>
+    <h2>I would still make the investment.</h2>
+
+    <div class="decision">
+      <div class="cell"><span class="label">Decision</span><div class="val">Buy more</div></div>
+      <div class="cell"><span class="label">Holding period</span><div class="val">Long term</div></div>
+      <div class="cell"><span class="label">Exit strategy</span><div class="val">None</div></div>
+      <div class="cell"><span class="label">Investor</span><div class="val">Nkem</div></div>
+    </div>
+
+    <div class="qa-final">
+      <p class="q">"Why should I keep investing?"</p>
+      <p class="a">Because the returns aren't in the bank. They're in the heart.</p>
+      <p class="ps">Also, I still owe you food.</p>
+    </div>
+
+    <div class="big-finale">
+      <p class="thanks">Thank you for investing in me.</p>
+      <h1>Happy 15 Months, Nkem.</h1>
+      <p class="outlook">Relationship Fund I — Long-term outlook: extremely bullish</p>
+    </div>
+  </section>
+
+  <footer>For discussion purposes only. No financial advice was harmed in the making of this report.</footer>
+
+</main>
+
+<script>
+  // Build seamless ticker content
+  const stats = [
+    'REL-FUND I <b>PROFITABLE</b>',
+    'EMOTIONAL ROI <b>+147%</b>',
+    'HAPPINESS INDEX <b>+183%</b>',
+    'ARGUMENT EXPOSURE <b class="down">+241%</b>',
+    'DIVIDEND DEMAND <b class="down">RISING</b>',
+    'MISC. EXPENDITURE <b class="down">UNAUDITABLE</b>',
+    'FINANCIAL RETURN <b>0%</b>',
+    'VALUATION <b>PRICELESS</b>',
+    'EXIT STRATEGY <b>NONE</b>',
+    'INVESTMENT PERIOD <b>15 MONTHS</b>'
+  ];
+  const track = document.getElementById('tickerTrack');
+  const set = stats.map(s => `<span>${s}</span>`).join('');
+  track.innerHTML = set + set; // duplicate for seamless loop
+
+  // Build progress rail
+  const sections = document.querySelectorAll('.report-section, .drama, .finale');
+  const rail = document.getElementById('rail');
+  sections.forEach((s, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.dataset.i = i;
+    rail.appendChild(dot);
+  });
+  const countEl = document.createElement('span');
+  countEl.className = 'count';
+  rail.prepend(countEl);
+
+  const dots = rail.querySelectorAll('.dot');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        const i = Array.from(sections).indexOf(e.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if(dots[i]) dots[i].classList.add('active');
+        countEl.textContent = String(i+1).padStart(2,'0') + ' / ' + String(sections.length).padStart(2,'0');
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
